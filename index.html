@@ -3,99 +3,261 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Neptune3D – 3D-Druck für Cosplay & Technik</title>
+  <meta name="description" content="Individueller 3D-Druck von Jens Bergermann: Ersatzteile, Technikteile, Miniaturen und Cosplay aus Rosbach.">
+  <title>3D Druck Jens Bergermann – Ersatzteile & individuelle Projekte</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f5f5f5;
-      color: #333;
+    :root {
+      --orange: #ff7a00;
+      --orange-dark: #d95f00;
+      --charcoal: #191919;
+      --charcoal-soft: #242424;
+      --paper: #f4f1ec;
+      --white: #fff;
+      --muted: #c9c9c9;
     }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--paper);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
     header {
-      background-color: #222;
-      color: white;
-      padding: 2rem;
+      background: linear-gradient(135deg, #111, var(--charcoal-soft));
+      color: var(--white);
+      padding: 3.5rem 1.25rem 3rem;
       text-align: center;
     }
+
+    .brand {
+      color: var(--orange);
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      letter-spacing: .05em;
+      margin: 0;
+      text-transform: uppercase;
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      margin: .5rem auto 1.5rem;
+      max-width: 720px;
+    }
+
     nav {
       display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
       justify-content: center;
-      gap: 2rem;
-      margin-top: 1rem;
     }
+
     nav a {
-      color: white;
+      color: var(--white);
+      font-weight: 700;
       text-decoration: none;
     }
-    section {
-      padding: 2rem;
-      max-width: 900px;
+
+    nav a:hover, nav a:focus { color: var(--orange); }
+
+    main section {
       margin: auto;
+      max-width: 1080px;
+      padding: 4rem 1.25rem;
     }
-    .gallery img {
-      width: 100%;
-      max-width: 300px;
-      margin: 1rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+    h2 {
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      text-transform: uppercase;
     }
-    .gallery {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
+
+    .eyebrow {
+      color: var(--orange-dark);
+      font-weight: 800;
+      letter-spacing: .12em;
+      margin: 0 0 .35rem;
+      text-transform: uppercase;
     }
-    footer {
-      background-color: #222;
-      color: white;
-      text-align: center;
-      padding: 1rem;
+
+    .intro { max-width: 760px; }
+
+    .project-section {
+      background: var(--charcoal);
+      color: var(--white);
+      max-width: none;
+    }
+
+    .project-inner {
+      margin: auto;
+      max-width: 1080px;
+    }
+
+    .project-section h2 span { color: var(--orange); }
+
+    .project-steps {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(4, 1fr);
       margin-top: 2rem;
     }
+
+    .step {
+      background: var(--charcoal-soft);
+      border-top: 4px solid var(--orange);
+      border-radius: 8px;
+      padding: 1.35rem;
+    }
+
+    .step strong {
+      color: var(--orange);
+      display: block;
+      margin-bottom: .5rem;
+      text-transform: uppercase;
+    }
+
+    .gallery {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 2rem;
+    }
+
+    .gallery figure { margin: 0; }
+
+    .gallery img {
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
+      display: block;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .gallery figcaption {
+      font-weight: 700;
+      padding-top: .6rem;
+    }
+
     .button {
+      background: var(--orange);
+      border-radius: 6px;
+      color: #111;
       display: inline-block;
+      font-weight: 800;
       margin-top: 1rem;
-      padding: 0.5rem 1rem;
-      background: #333;
-      color: white;
+      padding: .8rem 1.2rem;
       text-decoration: none;
-      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .button:hover, .button:focus { background: #ff922b; }
+
+    footer {
+      background: #111;
+      color: var(--muted);
+      padding: 2rem 1.25rem;
+      text-align: center;
+    }
+
+    footer p { margin: .25rem 0; }
+
+    @media (max-width: 760px) {
+      .project-steps, .gallery { grid-template-columns: 1fr; }
+      main section { padding-block: 3rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Neptune3D</h1>
-    <p>3D-Druck für Cosplay, Miniaturen & Technikteile</p>
-    <nav>
+    <h1 class="brand">JB · 3D Druck</h1>
+    <p class="tagline">Deine Idee. Mein Drucker. Dein Unikat.</p>
+    <nav aria-label="Hauptnavigation">
+      <a href="#projekt">Kundenprojekt</a>
       <a href="#galerie">Galerie</a>
       <a href="#ueber">Über mich</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
   </header>
 
-  <section id="galerie">
-    <h2>Galerie</h2>
-    <div class="gallery">
-      <img src="b3a520d9-9a0b-4657-97c0-d11ec07f36ff.png" alt="Cosplay">
-      <img src="Kriegerkibild.png" alt="Miniatur">
-      <img src="20250505_101956.JPG" alt="Technikteil">
-    </div>
-  </section>
+  <main>
+    <section class="intro">
+      <p class="eyebrow">Individueller 3D-Druck aus Rosbach</p>
+      <h2>Von der Idee zum fertigen Teil</h2>
+      <p>Ob gebrochenes Ersatzteil, praktische Sonderlösung, Miniatur oder Cosplay: Ich entwickle und drucke individuelle Lösungen passend zu deinem Projekt.</p>
+      <a class="button" href="#kontakt">Jetzt Anfrage senden</a>
+    </section>
 
-  <section id="ueber">
-    <h2>Über mich</h2>
-    <p>Ich bin ein leidenschaftlicher 3D-Drucker mit Fokus auf Miniaturen, nützliche Techniklösungen rund um Haus und Garten sowie Cosplay und Deko. Gedruckt wird auf Elegoo Neptune 3 Pro und Creality Halot One.</p>
-  </section>
+    <section class="project-section" id="projekt">
+      <div class="project-inner">
+        <p class="eyebrow">Projekt #1 · echter Kundenauftrag</p>
+        <h2>Kaputt? <span>Wird nachgemacht.</span></h2>
+        <p>Ein Kundenauftrag – von der Idee bis zum fertigen Ersatzteil für ein Fitnessgerät.</p>
 
-  <section id="kontakt">
-    <h2>Kontakt</h2>
-    <p>Du hast Fragen oder möchtest einen individuellen Druck anfragen? Schreib mir gern über Instagram!</p>
-    <a class="button" href="https://instagram.com" target="_blank">Jetzt auf Instagram kontaktieren</a>
-  </section>
+        <div class="project-steps">
+          <article class="step">
+            <strong>1 · Das Problem</strong>
+            Kunststoffteil gebrochen – Ersatzteil nicht mehr erhältlich.
+          </article>
+          <article class="step">
+            <strong>2 · Konstruktion</strong>
+            Vermessen, nachkonstruiert und in CAD umgesetzt.
+          </article>
+          <article class="step">
+            <strong>3 · 3D-Druck</strong>
+            Gedruckt mit PETG für Stabilität und Alltagstauglichkeit.
+          </article>
+          <article class="step">
+            <strong>4 · Ergebnis</strong>
+            Passgenau, stabil und bereit für den Einsatz.
+          </article>
+        </div>
+
+        <a class="button" href="#kontakt">Defektes Teil? Foto senden & anfragen</a>
+      </div>
+    </section>
+
+    <section id="galerie">
+      <p class="eyebrow">Weitere Arbeiten</p>
+      <h2>Galerie</h2>
+      <div class="gallery">
+        <figure>
+          <img src="b3a520d9-9a0b-4657-97c0-d11ec07f36ff.png" alt="Individuelles Cosplay-Projekt aus dem 3D-Drucker">
+          <figcaption>Cosplay & individuelle Projekte</figcaption>
+        </figure>
+        <figure>
+          <img src="Kriegerkibild.png" alt="Detailreiche gedruckte Krieger-Miniatur">
+          <figcaption>Miniaturen & Figuren</figcaption>
+        </figure>
+        <figure>
+          <img src="20250505_101956.JPG" alt="Praktisches Technikteil aus dem 3D-Drucker">
+          <figcaption>Ersatz- & Technikteile</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="ueber">
+      <p class="eyebrow">Persönlich & individuell</p>
+      <h2>Über mich</h2>
+      <p>Ich bin Jens Bergermann und fertige individuelle 3D-Drucke mit Schwerpunkt auf Ersatzteilen, nützlichen Techniklösungen, Miniaturen und Cosplay. Von der ersten Skizze bis zum fertigen Druck begleite ich dein Projekt persönlich.</p>
+    </section>
+
+    <section id="kontakt">
+      <p class="eyebrow">Ich freue mich auf dein Projekt</p>
+      <h2>Kontakt</h2>
+      <p>Schick mir ein Foto, eine Skizze oder deine vorhandene Druckdatei. Gemeinsam klären wir, was möglich ist.</p>
+      <a class="button" href="https://www.instagram.com/jens.bergermann/" target="_blank" rel="noopener noreferrer">Auf Instagram anfragen</a>
+    </section>
+  </main>
 
   <footer>
-    <p>&copy; 3d Druck Jens Bergermann | Mittelgasse 3, 61191 Rosbach Jensbergermann@gmx.net  </p>
+    <p><strong>3D Druck Jens Bergermann</strong></p>
+    <p>Mittelgasse 3 · 61191 Rosbach · JensBergermann@gmx.net</p>
   </footer>
 </body>
 </html>
