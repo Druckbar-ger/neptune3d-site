@@ -6,349 +6,49 @@
   <meta name="description" content="Individueller 3D-Druck von Jens Bergermann: von der Idee über CAD und Prototyp bis zum fertigen Ersatzteil, Technikteile, Miniaturen und Cosplay aus Rosbach.">
   <title>3D Druck Jens Bergermann – Von der Idee zum fertigen Teil</title>
   <style>
-    :root {
-      --orange: #ff7a00;
-      --orange-dark: #d95f00;
-      --charcoal: #191919;
-      --charcoal-soft: #242424;
-      --paper: #f4f1ec;
-      --white: #fff;
-      --muted: #c9c9c9;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--paper);
-      color: var(--charcoal);
-      line-height: 1.6;
-    }
-
-    header {
-      background: linear-gradient(135deg, #111, var(--charcoal-soft));
-      color: var(--white);
-      padding: 3.5rem 1.25rem 3rem;
-      text-align: center;
-    }
-
-    .brand {
-      color: var(--orange);
-      font-size: clamp(2.4rem, 7vw, 4.8rem);
-      letter-spacing: .05em;
-      margin: 0;
-      text-transform: uppercase;
-    }
-
-    .tagline {
-      font-size: clamp(1rem, 3vw, 1.35rem);
-      margin: .5rem auto 1.5rem;
-      max-width: 720px;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 2rem;
-      justify-content: center;
-    }
-
-    nav a {
-      color: var(--white);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    nav a:hover, nav a:focus { color: var(--orange); }
-
-    main section {
-      margin: auto;
-      max-width: 1080px;
-      padding: 4rem 1.25rem;
-    }
-
-    h2 {
-      font-size: clamp(1.8rem, 5vw, 2.7rem);
-      line-height: 1.15;
-      margin: 0 0 1rem;
-      text-transform: uppercase;
-    }
-
-    h3 { margin-top: 0; }
-
-    .eyebrow {
-      color: var(--orange-dark);
-      font-weight: 800;
-      letter-spacing: .12em;
-      margin: 0 0 .35rem;
-      text-transform: uppercase;
-    }
-
-    .intro { max-width: 760px; }
-
-    .button {
-      background: var(--orange);
-      border-radius: 6px;
-      color: #111;
-      display: inline-block;
-      font-weight: 800;
-      margin-top: 1rem;
-      padding: .8rem 1.2rem;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .button:hover, .button:focus { background: #ff922b; }
-
-    .service-section {
-      background: #fff;
-      max-width: none;
-    }
-
-    .service-inner {
-      margin: auto;
-      max-width: 1080px;
-    }
-
-    .service-grid {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 2rem;
-    }
-
-    .service-card {
-      background: var(--paper);
-      border-bottom: 4px solid var(--orange);
-      border-radius: 8px;
-      padding: 1.4rem;
-    }
-
-    .service-card .number {
-      color: var(--orange-dark);
-      font-size: 1.8rem;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .service-examples {
-      display: grid;
-      gap: .75rem;
-      grid-template-columns: repeat(2, 1fr);
-      list-style: none;
-      margin: 2rem 0 0;
-      padding: 0;
-    }
-
-    .service-examples li {
-      background: var(--charcoal);
-      border-radius: 6px;
-      color: var(--white);
-      padding: .9rem 1rem;
-    }
-
-    .project-section {
-      background: var(--charcoal);
-      color: var(--white);
-      max-width: none;
-    }
-
-    .project-inner {
-      margin: auto;
-      max-width: 1080px;
-    }
-
-    .project-section h2 span { color: var(--orange); }
-
-    .project-steps {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(4, 1fr);
-      margin-top: 2rem;
-    }
-
-    .step {
-      background: var(--charcoal-soft);
-      border-top: 4px solid var(--orange);
-      border-radius: 8px;
-      padding: 1.35rem;
-    }
-
-    .step strong {
-      color: var(--orange);
-      display: block;
-      margin-bottom: .5rem;
-      text-transform: uppercase;
-    }
-
-    .gallery {
-      display: grid;
-      gap: 1rem;
-      grid-template-columns: repeat(3, 1fr);
-      margin-top: 2rem;
-    }
-
-    .gallery figure { margin: 0; }
-
-    .gallery img {
-      aspect-ratio: 4 / 3;
-      border-radius: 8px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, .18);
-      display: block;
-      object-fit: cover;
-      width: 100%;
-    }
-
-    .gallery figcaption {
-      font-weight: 700;
-      padding-top: .6rem;
-    }
-
-    footer {
-      background: #111;
-      color: var(--muted);
-      padding: 2rem 1.25rem;
-      text-align: center;
-    }
-
-    footer p { margin: .25rem 0; }
-
-    @media (max-width: 760px) {
-      .service-grid, .project-steps, .gallery, .service-examples {
-        grid-template-columns: 1fr;
-      }
-      main section { padding-block: 3rem; }
-    }
+    :root { --orange:#ff7a00; --orange-dark:#d95f00; --charcoal:#191919; --charcoal-soft:#242424; --paper:#f4f1ec; --white:#fff; --muted:#c9c9c9; }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Arial,Helvetica,sans-serif; background:var(--paper); color:var(--charcoal); line-height:1.6; }
+    header { background:linear-gradient(135deg,#111,var(--charcoal-soft)); color:var(--white); padding:3.5rem 1.25rem 3rem; text-align:center; }
+    .brand { color:var(--orange); font-size:clamp(2.4rem,7vw,4.8rem); letter-spacing:.05em; margin:0; text-transform:uppercase; }
+    .tagline { font-size:clamp(1rem,3vw,1.35rem); margin:.5rem auto 1.5rem; max-width:720px; }
+    nav { display:flex; flex-wrap:wrap; gap:1rem 2rem; justify-content:center; }
+    nav a { color:var(--white); font-weight:700; text-decoration:none; } nav a:hover,nav a:focus { color:var(--orange); }
+    main section { margin:auto; max-width:1080px; padding:4rem 1.25rem; }
+    h2 { font-size:clamp(1.8rem,5vw,2.7rem); line-height:1.15; margin:0 0 1rem; text-transform:uppercase; } h3 { margin-top:0; }
+    .eyebrow { color:var(--orange-dark); font-weight:800; letter-spacing:.12em; margin:0 0 .35rem; text-transform:uppercase; }
+    .intro { max-width:760px; }
+    .button { background:var(--orange); border-radius:6px; color:#111; display:inline-block; font-weight:800; margin-top:1rem; padding:.8rem 1.2rem; text-decoration:none; text-transform:uppercase; }
+    .button:hover,.button:focus { background:#ff922b; }
+    .service-section { background:#fff; max-width:none; } .service-inner,.project-inner { margin:auto; max-width:1080px; }
+    .service-grid,.project-steps { display:grid; gap:1rem; grid-template-columns:repeat(4,1fr); margin-top:2rem; }
+    .service-card { background:var(--paper); border-bottom:4px solid var(--orange); border-radius:8px; padding:1.4rem; }
+    .service-card .number { color:var(--orange-dark); font-size:1.8rem; font-weight:900; line-height:1; }
+    .service-examples { display:grid; gap:.75rem; grid-template-columns:repeat(2,1fr); list-style:none; margin:2rem 0 0; padding:0; }
+    .service-examples li { background:var(--charcoal); border-radius:6px; color:var(--white); padding:.9rem 1rem; }
+    .project-section { background:var(--charcoal); color:var(--white); max-width:none; } .project-section h2 span { color:var(--orange); }
+    .step { background:var(--charcoal-soft); border-top:4px solid var(--orange); border-radius:8px; padding:1.35rem; }
+    .step strong { color:var(--orange); display:block; margin-bottom:.5rem; text-transform:uppercase; }
+    .project-gallery { display:grid; gap:1rem; grid-template-columns:repeat(3,1fr); margin:2rem 0 .5rem; }
+    .project-gallery figure { margin:0; background:#111; border-radius:8px; overflow:hidden; }
+    .project-gallery img { aspect-ratio:4/3; display:block; object-fit:cover; width:100%; }
+    .project-gallery figcaption { padding:.8rem 1rem 1rem; font-weight:700; }
+    .project-gallery figcaption span { color:var(--orange); display:block; font-size:.8rem; text-transform:uppercase; }
+    .gallery { display:grid; gap:1rem; grid-template-columns:repeat(3,1fr); margin-top:2rem; } .gallery figure { margin:0; }
+    .gallery img { aspect-ratio:4/3; border-radius:8px; box-shadow:0 8px 22px rgba(0,0,0,.18); display:block; object-fit:cover; width:100%; }
+    .gallery figcaption { font-weight:700; padding-top:.6rem; }
+    footer { background:#111; color:var(--muted); padding:2rem 1.25rem; text-align:center; } footer p { margin:.25rem 0; }
+    @media(max-width:760px){ .service-grid,.project-steps,.gallery,.project-gallery,.service-examples { grid-template-columns:1fr; } main section { padding-block:3rem; } }
   </style>
 </head>
 <body>
-  <header>
-    <h1 class="brand">JB · 3D Druck</h1>
-    <p class="tagline">Deine Idee. Mein Drucker. Dein Unikat.</p>
-    <nav aria-label="Hauptnavigation">
-      <a href="#service">Von der Idee zum Teil</a>
-      <a href="#projekt">Kundenprojekt</a>
-      <a href="#galerie">Galerie</a>
-      <a href="#ueber">Über mich</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="intro">
-      <p class="eyebrow">Individueller 3D-Druck aus Rosbach</p>
-      <h2>Von der Idee zum fertigen Teil</h2>
-      <p>Du brauchst kein fertiges 3D-Modell. Eine Skizze, ein Foto, ein vorhandenes Teil oder einfach deine Idee reicht als Start. Ich entwickle daraus eine druckbare Lösung und begleite dein Projekt vom ersten Entwurf bis zum fertigen Bauteil.</p>
-      <a class="button" href="#service">So funktioniert's</a>
-    </section>
-
-    <section class="service-section" id="service">
-      <div class="service-inner">
-        <p class="eyebrow">Neu · Konstruktion & Prototyping</p>
-        <h2>Du hast die Idee – ich mache daraus ein Teil.</h2>
-        <p>Ideal für Ersatzteile, Halterungen, Adapter, Gehäuse, Montagehilfen und individuelle Sonderlösungen. Auch ohne vorhandene STL-Datei.</p>
-
-        <div class="service-grid">
-          <article class="service-card">
-            <div class="number">01</div>
-            <h3>Idee & Vorlage</h3>
-            <p>Du schickst ein Foto, eine Skizze, Maße oder ein vorhandenes Musterteil.</p>
-          </article>
-          <article class="service-card">
-            <div class="number">02</div>
-            <h3>Konstruktion</h3>
-            <p>Die Lösung wird vermessen, geplant und als druckbares 3D-Modell umgesetzt.</p>
-          </article>
-          <article class="service-card">
-            <div class="number">03</div>
-            <h3>Prototyp</h3>
-            <p>Ein erster Testdruck zeigt, ob Passform und Funktion stimmen. Falls nötig, wird optimiert.</p>
-          </article>
-          <article class="service-card">
-            <div class="number">04</div>
-            <h3>Fertiges Teil</h3>
-            <p>Nach der Freigabe entsteht dein fertiges Einzelteil oder auf Wunsch eine kleine Stückzahl.</p>
-          </article>
-        </div>
-
-        <ul class="service-examples">
-          <li><strong>Ersatzteile:</strong> wenn Originalteile fehlen oder nicht mehr erhältlich sind</li>
-          <li><strong>Halter & Adapter:</strong> passend zu deinem Gerät, Werkzeug oder Einbauort</li>
-          <li><strong>Prototypen:</strong> Idee testen, bevor mehr Geld oder Material investiert wird</li>
-          <li><strong>Kleinserien:</strong> wenige gleiche Teile ohne teure Werkzeugkosten</li>
-        </ul>
-
-        <a class="button" href="#kontakt">Idee, Foto oder Skizze senden</a>
-      </div>
-    </section>
-
-    <section class="project-section" id="projekt">
-      <div class="project-inner">
-        <p class="eyebrow">Projekt #1 · echter Kundenauftrag</p>
-        <h2>Kaputt? <span>Wird nachgemacht.</span></h2>
-        <p>Ein Kundenauftrag – von der Idee bis zum fertigen Ersatzteil für ein Fitnessgerät.</p>
-
-        <div class="project-steps">
-          <article class="step">
-            <strong>1 · Das Problem</strong>
-            Kunststoffteil gebrochen – Ersatzteil nicht mehr erhältlich.
-          </article>
-          <article class="step">
-            <strong>2 · Konstruktion</strong>
-            Vermessen, nachkonstruiert und in CAD umgesetzt.
-          </article>
-          <article class="step">
-            <strong>3 · 3D-Druck</strong>
-            Gedruckt mit PETG für Stabilität und Alltagstauglichkeit.
-          </article>
-          <article class="step">
-            <strong>4 · Ergebnis</strong>
-            Passgenau, stabil und bereit für den Einsatz.
-          </article>
-        </div>
-
-        <a class="button" href="#kontakt">Defektes Teil? Foto senden & anfragen</a>
-      </div>
-    </section>
-
-    <section id="galerie">
-      <p class="eyebrow">Weitere Arbeiten</p>
-      <h2>Galerie</h2>
-      <div class="gallery">
-        <figure>
-          <img src="b3a520d9-9a0b-4657-97c0-d11ec07f36ff.png" alt="Individuelles Cosplay-Projekt aus dem 3D-Drucker">
-          <figcaption>Cosplay & individuelle Projekte</figcaption>
-        </figure>
-        <figure>
-          <img src="Kriegerkibild.png" alt="Detailreiche gedruckte Krieger-Miniatur">
-          <figcaption>Miniaturen & Figuren</figcaption>
-        </figure>
-        <figure>
-          <img src="20250505_101956.JPG" alt="Praktisches Technikteil aus dem 3D-Drucker">
-          <figcaption>Ersatz- & Technikteile</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="ueber">
-      <p class="eyebrow">Persönlich & individuell</p>
-      <h2>Über mich</h2>
-      <p>Ich bin Jens Bergermann und fertige individuelle 3D-Drucke mit Schwerpunkt auf Ersatzteilen, nützlichen Techniklösungen, Miniaturen und Cosplay. Von der ersten Skizze bis zum fertigen Druck begleite ich dein Projekt persönlich.</p>
-    </section>
-
-    <section id="kontakt">
-      <p class="eyebrow">Ich freue mich auf dein Projekt</p>
-      <h2>Kontakt</h2>
-      <p>Schick mir ein Foto, eine Skizze, Maße oder deine vorhandene Druckdatei. Gemeinsam klären wir, was möglich ist.</p>
-      <a class="button" href="https://www.instagram.com/jens.bergermann/" target="_blank" rel="noopener noreferrer">Auf Instagram anfragen</a>
-    </section>
-  </main>
-
-  <footer>
-    <p><strong>3D Druck Jens Bergermann</strong></p>
-    <p>Mittelgasse 3 · 61191 Rosbach · JensBergermann@gmx.net</p>
-  </footer>
-</body>
-</html>
+<header><h1 class="brand">JB · 3D Druck</h1><p class="tagline">Deine Idee. Mein Drucker. Dein Unikat.</p><nav aria-label="Hauptnavigation"><a href="#service">Von der Idee zum Teil</a><a href="#projekt">Kundenprojekt</a><a href="#galerie">Galerie</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></nav></header>
+<main>
+<section class="intro"><p class="eyebrow">Individueller 3D-Druck aus Rosbach</p><h2>Von der Idee zum fertigen Teil</h2><p>Du brauchst kein fertiges 3D-Modell. Eine Skizze, ein Foto, ein vorhandenes Teil oder einfach deine Idee reicht als Start. Ich entwickle daraus eine druckbare Lösung und begleite dein Projekt vom ersten Entwurf bis zum fertigen Bauteil.</p><a class="button" href="#service">So funktioniert's</a></section>
+<section class="service-section" id="service"><div class="service-inner"><p class="eyebrow">Neu · Konstruktion & Prototyping</p><h2>Du hast die Idee – ich mache daraus ein Teil.</h2><p>Ideal für Ersatzteile, Halterungen, Adapter, Gehäuse, Montagehilfen und individuelle Sonderlösungen. Auch ohne vorhandene STL-Datei.</p><div class="service-grid"><article class="service-card"><div class="number">01</div><h3>Idee & Vorlage</h3><p>Du schickst ein Foto, eine Skizze, Maße oder ein vorhandenes Musterteil.</p></article><article class="service-card"><div class="number">02</div><h3>Konstruktion</h3><p>Die Lösung wird vermessen, geplant und als druckbares 3D-Modell umgesetzt.</p></article><article class="service-card"><div class="number">03</div><h3>Prototyp</h3><p>Ein erster Testdruck zeigt, ob Passform und Funktion stimmen. Falls nötig, wird optimiert.</p></article><article class="service-card"><div class="number">04</div><h3>Fertiges Teil</h3><p>Nach der Freigabe entsteht dein fertiges Einzelteil oder auf Wunsch eine kleine Stückzahl.</p></article></div><ul class="service-examples"><li><strong>Ersatzteile:</strong> wenn Originalteile fehlen oder nicht mehr erhältlich sind</li><li><strong>Halter & Adapter:</strong> passend zu deinem Gerät, Werkzeug oder Einbauort</li><li><strong>Prototypen:</strong> Idee testen, bevor mehr Geld oder Material investiert wird</li><li><strong>Kleinserien:</strong> wenige gleiche Teile ohne teure Werkzeugkosten</li></ul><a class="button" href="#kontakt">Idee, Foto oder Skizze senden</a></div></section>
+<section class="project-section" id="projekt"><div class="project-inner"><p class="eyebrow">Projekt #1 · echter Kundenauftrag</p><h2>Kaputt? <span>Wird nachgemacht.</span></h2><p>Ein Kundenauftrag – von der Idee bis zum fertigen Ersatzteil für ein Fitnessgerät.</p><div class="project-gallery"><figure><img src="https://raw.githubusercontent.com/Druckbar-ger/neptune3d-site/main/kaputtes%20teil.jpg" alt="Gebrochenes Originalteil eines Fitnessgeräts"><figcaption><span>01 · Ausgangspunkt</span>Das kaputte Originalteil</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Druckbar-ger/neptune3d-site/main/neu%20erstelltes%20teil.jpg" alt="Neu konstruiertes Ersatzteil als CAD-Modell"><figcaption><span>02 · Konstruktion</span>Das neu erstellte 3D-Modell</figcaption></figure><figure><img src="https://raw.githubusercontent.com/Druckbar-ger/neptune3d-site/main/fertiges%20Teil.jpg" alt="Fertig gedrucktes Ersatzteil"><figcaption><span>03 · Ergebnis</span>Das fertige Ersatzteil</figcaption></figure></div><div class="project-steps"><article class="step"><strong>1 · Das Problem</strong>Kunststoffteil gebrochen – Ersatzteil nicht mehr erhältlich.</article><article class="step"><strong>2 · Konstruktion</strong>Vermessen, nachkonstruiert und in CAD umgesetzt.</article><article class="step"><strong>3 · 3D-Druck</strong>Gedruckt mit PETG für Stabilität und Alltagstauglichkeit.</article><article class="step"><strong>4 · Ergebnis</strong>Passgenau, stabil und bereit für den Einsatz.</article></div><a class="button" href="#kontakt">Defektes Teil? Foto senden & anfragen</a></div></section>
+<section id="galerie"><p class="eyebrow">Weitere Arbeiten</p><h2>Galerie</h2><div class="gallery"><figure><img src="b3a520d9-9a0b-4657-97c0-d11ec07f36ff.png" alt="Individuelles Cosplay-Projekt aus dem 3D-Drucker"><figcaption>Cosplay & individuelle Projekte</figcaption></figure><figure><img src="Kriegerkibild.png" alt="Detailreiche gedruckte Krieger-Miniatur"><figcaption>Miniaturen & Figuren</figcaption></figure><figure><img src="20250505_101956.JPG" alt="Praktisches Technikteil aus dem 3D-Drucker"><figcaption>Ersatz- & Technikteile</figcaption></figure></div></section>
+<section id="ueber"><p class="eyebrow">Persönlich & individuell</p><h2>Über mich</h2><p>Ich bin Jens Bergermann und fertige individuelle 3D-Drucke mit Schwerpunkt auf Ersatzteilen, nützlichen Techniklösungen, Miniaturen und Cosplay. Von der ersten Skizze bis zum fertigen Druck begleite ich dein Projekt persönlich.</p></section>
+<section id="kontakt"><p class="eyebrow">Ich freue mich auf dein Projekt</p><h2>Kontakt</h2><p>Schick mir ein Foto, eine Skizze, Maße oder deine vorhandene Druckdatei. Gemeinsam klären wir, was möglich ist.</p><a class="button" href="https://www.instagram.com/jens.bergermann/" target="_blank" rel="noopener noreferrer">Auf Instagram anfragen</a></section>
+</main><footer><p><strong>3D Druck Jens Bergermann</strong></p><p>Mittelgasse 3 · 61191 Rosbach · JensBergermann@gmx.net</p></footer>
+</body></html>
